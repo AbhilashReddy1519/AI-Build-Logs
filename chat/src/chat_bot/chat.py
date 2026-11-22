@@ -14,10 +14,11 @@ response = client.chat.completions.create(
   messages=[
     {
       "role": "user",
-      "content": "Why do you think, interview complexity of even beginner roles got a lot tough than it used to be for good companies"
+      "content": "hi"
     }
   ]
 )
 
+print(response)
 print(response.choices[0].message.content)
 print(response.usage)
