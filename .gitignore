@@ -142,3 +142,4 @@ cython_debug/
 # Internal Docs
 *Months.md
 AI*
+tmp_data
