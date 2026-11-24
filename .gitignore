@@ -143,3 +143,4 @@ cython_debug/
 *Months.md
 AI*
 tmp_data
+conversations/

@@ -1,7 +1,7 @@
 from openai import OpenAI
 
-from chatbot.config import Config
-from chatbot.conversation import Conversation
+from chatbot.src.chatbot.config import Config
+from chatbot.src.chatbot.conversation import Conversation
 
 def stream_reply(client: OpenAI, config: Config, convo: Conversation) -> str:
   stream = client.chat.completions.create(

@@ -1,4 +1,7 @@
-from chatbot.models import Message, Role
+import json
+from pathlib import Path
+
+from chatbot.src.chatbot.models import Message, Role
 
 class Conversation:
   def __init__(self, system_prompt: str) -> None:
@@ -17,4 +20,12 @@ class Conversation:
 
   def to_api(self) -> list[dict[str, str]]:
     return [m.model_dump() for m in self.messages]
-    
+
+  def save(self, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = [m.model_dump() for m in self.messages]
+    path.write_text(json.dumps(data, indent=2), encoding='utf-8')
+
+  def load(self, path: Path) -> None:
+    data = json.loads(path.read_text(encoding='utf-8'))
+    self.messages = [Message.model_validate(item) for item in data]
