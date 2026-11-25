@@ -1,0 +1,53 @@
+sentences, so I can only tell you what to expect.
+
+1. Your own documents
+
+Outcomes depend on your sentences, but the pattern is fixed:
+
+Matches are queries that share exact words with a document. These work.
+Misses are queries with the same meaning but different words ("kitten" vs "cat", "baking" vs "bake"). These return nothing or the wrong thing.
+Noise comes from queries containing common words ("the", "is"), which pull in unrelated documents.
+
+Write your predictions down before running. If one is wrong, find out why. That is where the learning is.
+
+2. Stopwords on "the cat"
+
+Yes, it improves.
+
+	Results (cosine)
+Before	cat sentence 0.686, stock market 0.408, football 0.392
+After	cat sentence 0.378, "My cat loves to sleep…" 0.333
+
+The stock-market and football sentences only matched because of "the". The second cat sentence was missing before and now appears. The scores drop because the vectors are shorter, which is fine. Only the ranking matters.
+
+3. Raw dot product vs cosine
+
+Added "the cat chased the other cat across the big wide garden" and "cat toys". Query "cat":
+
+Method	Ranking
+dot	long sentence 2.0, then "cat toys" 1.0, then the original cat sentence 1.0
+cosine	"cat toys" 0.707, then the long sentence 0.459, then "My cat loves…" 0.302
+
+Dot ranks the long sentence first only because it says "cat" twice. Cosine prefers "cat toys" because a larger share of that text is about cats.
+
+On "the cat", dot gave the stock-market and football sentences a score of 2.0 each, just from "the".
+
+Why dot is unfair: the score grows with repetition and length, so it measures how much text there is, not how well it matches.
+
+4. Euclidean distance
+
+Smaller is better, so there is no [::-1] here.
+
+On raw counts it ranks worse than cosine:
+
+"machine learning data": ML sentence first (correct), but the Python/data science sentence ranks above the neural-network sentence. Cosine ranks them the other way.
+"cat": the Python sentence ties with the real cat sentence at 3.162.
+
+Short documents sit near the origin, so they look "close" to everything.
+
+On unit-normalized vectors it matches cosine exactly:
+
+"cat": Euclidean ranks doc 6 then doc 0 (1.182 then 1.231). Cosine ranks the same two in the same order (0.302 then 0.243).
+The identity distance² = 2 − 2·cosine checks out: √(2 − 2×0.302) = 1.182.
+
+So once vectors are normalized, cosine, dot and Euclidean all give the same ranking. That is why vector databases let you pick any of them.

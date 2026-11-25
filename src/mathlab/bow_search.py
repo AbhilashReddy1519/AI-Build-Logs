@@ -1,9 +1,11 @@
 import re
-
+from pathlib import Path
 import numpy as np
+import json
 
 from mathlab.vectors import normalize_rows
 
+path = Path(__file__).resolve().parent
 
 def tokenize(text: str) -> list[str]:
     return re.findall(r"[a-z]+", text.lower())
@@ -11,6 +13,8 @@ def tokenize(text: str) -> list[str]:
 
 def build_vocab(docs: list[str]) -> dict[str, int]:
     words = sorted({w for d in docs for w in tokenize(d)})
+    file = path / "BagOfWords.json"
+    file.write_text(json.dumps({w: i for i, w in enumerate(words)}, indent=2), encoding='utf-8')
     return {w: i for i, w in enumerate(words)}
 
 
